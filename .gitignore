@@ -1,0 +1,33 @@
+# --- Виртуальные окружения ---
+.venv/
+venv/
+env/
+
+# --- Кэш Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Локальная база данных ---
+db.sqlite3
+db.sqlite3-journal
+
+# --- Пользовательские загрузки и СОБРАННАЯ статика ---
+media/
+staticfiles/
+
+.env
+.env.*
+!.env.example
+
+# --- Логи ---
+logs/
+*.log
+
+# --- IDE и ОС ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
