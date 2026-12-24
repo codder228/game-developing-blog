@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>{{ post.title }}</title>
+</head>
+<body>
+    {% load markdown_tags %}
+    <h1>{{ post.title }}</h1>
+    <p><small>{{ post.created_at|date:"d.m.Y H:i" }} · {{ post.author.email }}</small></p>
+    {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" style="max-width: 400px;">{% endif %}
+    {{ post.body_markdown|markdown|safe }}
+    {% if post.tags.all %}
+        <p>Теги:
+            {% for tag in post.tags.all %}
+                <a href="{% url 'tags:tag_detail' tag.slug %}">{{ tag.name }}</a>{% if not forloop.last %}, {% endif %}
+            {% endfor %}
+        </p>
+    {% endif %}
+    <hr>
+
+    <h2>Комментарии ({{ post.comments.count }})</h2>
+    {% for comment in post.comments.all %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <p><strong>{{ comment.author.email }}</strong> <small>{{ comment.created_at|date:"d.m.Y H:i" }}</small></p>
+            <p>{{ comment.text }}</p>
+            {% if comment.image %}<img src="{{ comment.image.url }}" alt="Картинка комментария" style="max-width: 300px;">{% endif %}
+        </div>
+    {% empty %}
+        <p>Комментариев пока нет.</p>
+    {% endfor %}
+
+    {% if user.is_authenticated %}
+        <h3>Оставить комментарий</h3>
+        <form method="post" enctype="multipart/form-data" action="{% url 'comments:comment_add' post.slug %}">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Отправить</button>
+        </form>
+    {% else %}
+        <p><a href="{% url 'admin:login' %}">Войдите</a>, чтобы оставить комментарий.</p>
+    {% endif %}
+
+    <hr>
+    <a href="{% url 'blog:post_list' %}">← К списку постов</a>
+</body>
+</html>

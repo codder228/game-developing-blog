@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Страницы</title>
+</head>
+<body>
+    <h1>Страницы</h1>
+    <ul>
+        {% for page in pages %}
+            <li>
+                <a href="{% url 'pages:page_detail' page.slug %}">{{ page.title }}</a>
+            </li>
+        {% empty %}
+            <li>Опубликованных страниц пока нет.</li>
+        {% endfor %}
+    </ul>
+    <p><a href="{% url 'home' %}">← На главную</a></p>
+</body>
+</html>

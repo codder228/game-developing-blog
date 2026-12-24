@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Тег: {{ tag.name }}</title>
+</head>
+<body>
+    <h1>Тег: {{ tag.name }}</h1>
+    <ul>
+        {% for post in posts %}
+            <li>
+                <a href="{% url 'blog:post_detail' post.slug %}">{{ post.title }}</a>
+                <small>{{ post.created_at|date:"d.m.Y" }}</small>
+            </li>
+        {% empty %}
+            <li>Постов с этим тегом нет.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'tags:tag_list' %}">← Все теги</a>
+</body>
+</html>

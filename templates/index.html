@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Personal blog</title>
+</head>
+<body>
+    <h1>Блог работает. Шаг 1 выполнен.</h1>
+    <nav>
+        <ul>
+            <li><a href="{% url 'blog:post_list' %}">Блог</a></li>
+            <li><a href="{% url 'tags:tag_list' %}">Теги</a></li>
+            <li><a href="{% url 'pages:page_list' %}">Страницы</a></li>
+            <li><a href="{% url 'feedback:feedback_form' %}">Обратная связь</a></li>
+            <li><a href="{% url 'admin:index' %}">Админка</a></li>
+        </ul>
+    </nav>
+</body>
+</html>
